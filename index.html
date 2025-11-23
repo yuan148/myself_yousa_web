@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心动泠鸢yousa</title>
+    <style>
+        * {
+            font-family: "宋体";
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            background: linear-gradient(125deg, #ae00ff,#FB7299);
+            min-height: 100vh;
+            background-size: 400%;
+            animation: bganimation 30s infinite;
+        }
+        
+        /* 屏幕颜色变换 */
+        @keyframes bganimation {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        /* 导航栏 */
+        .first {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        #map {
+            position: relative;
+            border-radius: 10em;
+            display: flex;
+            list-style: none;
+            background: #f5f5f5;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            margin: 10px auto;
+            max-width: 90%;
+        }
+        
+        /* 导航栏字体 */
+        #map li a {
+            position: relative;
+            padding: 15px 120px;
+            font: 500 24px '宋体';
+            color: #ff0101;
+            display: inline-block;
+            text-decoration: none;
+            z-index: 3;
+        }
+        
+        /* 导航栏滑轨 */
+        .slide1 {
+            position: absolute;
+            display: inline-block;
+            height: 60px;
+            border-radius: 10em;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.23, 1.05);
+            background-color: rgb(10, 242, 203);
+            z-index: 2;
+        }
+
+        #map li a:hover {
+            color: #00ff9a;
+        }
+
+        /* 背景颜色变换 */
+        .horizontal-container {
+            display: flex;
+            width: 400%;
+            height: calc(100vh - 100px);
+            position: absolute;
+            top: 100px;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        /* 四界面基础设置 */
+        .page {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* 界面四 */
+        .page-content {
+            height: 80%;
+            width: 70%;
+            background-color: rgb(255, 255, 255,0.3);
+        }
+        .page-content>img{
+            position: relative;
+            top: 20%;
+            left: 5%;
+            border-radius: 200px ;
+        }
+        
+        .page-content>#up{
+            position: relative;
+            background-color:#FB7299;
+            top: 16%;
+            left: 26%;
+            width: 8%;
+            color: white;
+            font-weight: bolder;
+            font-size: larger;
+            text-align: center;
+            border-radius: 20px;
+        }
+
+        .page-content>.share_>.share{
+            position: relative;
+            color: white;
+            font-weight: bolder;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .page-content>.share_{
+            background-color:#FB7299;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            left: 50%;
+            width: 15%;
+            height: 10%;
+            border-radius: 100px;
+        }
+
+        .page-content>.share_>.share:hover{
+            color: #ff0101;
+        }
+
+        #text_{
+            width: 60%;
+            position: relative;
+            top: -60%;
+            left: 35%;
+        }
+
+        #text_>p>#big{
+            font-size: 40px;
+            font-weight: bolder;
+            font-family: '宋体';
+        }
+
+        #text_>p{
+            font-size: 15px;
+            text-indent: 2em;
+            font-weight: bold;
+            font-family: '宋体';
+        }
+
+        /* 界面三 */
+        .shell{
+            width: 90%;
+            height: 550px;
+            display: flex;
+        }
+
+        .box{
+            flex: 1;
+            overflow: hidden;
+            transition: .5s;
+            margin: 0 10px;
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, .5);
+            border-radius: 20px;
+            border: 3px solid white;
+        }
+
+        .box>.jump>img{
+            width: 125%;
+            height: 80%;
+            object-fit: cover;
+            transform: .5s;
+        }
+
+        .box>span{
+            font: 200 45px '宋体';
+            text-align: center;
+            height: 15%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box:hover{
+            flex-basis: 40%;
+        }
+        
+        .box:hover>.jump>img{
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 界面二 */
+        .container{
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        .container .box_{
+            position: relative;
+            width: 275px;
+            height: 275px;
+            flex: 1;
+            overflow: hidden;
+            margin: 0 100px;
+            transition: 0.5s;
+        }
+
+        .container .box_ .img-box img{
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .container .box_ .text-box span{
+            font-size: 20px;
+            font-weight: bolder;
+        }
+
+        .container .box_:hover{
+            transform: scale(1.25);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        .container .box_ .text-box{
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            display: flex;
+            align-items: flex-end;
+            color: white;
+            z-index: 1;
+        }
+
+        .container .box_ .img-box::before{
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top,#222,transparent);
+            z-index: 1;
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .container .box_:hover .img-box::before{
+            opacity: 1;
+        }
+
+        .container .box_ .text-box p{
+            font-size: 10px;
+            margin-bottom: 10px;
+            transform: translateY(400px);
+            transition: 0.5s;
+        }
+
+        .container .box_:hover .text-box p{
+            transform: translateY(0);
+            /* 设置动画延时时间 */
+            transition-delay: 0.4s;
+        }
+
+
+        /* 界面一 */
+        .img_box{
+            display: flex;
+            align-items: center;
+            text-align: center;
+            line-height: 25px;
+            background-color: white;
+            box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.5);
+            width: 60%;
+            height: 70%;
+        }
+
+        .img_box img{
+            width: 35%;
+            height: 100%;
+        }
+
+        .img_box>p>span{
+            width: 100%;
+            font-size: 30px;
+            font-family: '宋体';
+            font-weight: bolder;
+            line-height: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="first">
+        <ul id="map">
+            <li class="slide1"></li>
+            <li><a href="#" data-page="0">泠鸢介绍</a></li>
+            <li><a href="#" data-page="1">经典专辑</a></li>
+            <li><a href="#" data-page="2">心动时刻</a></li>
+            <li><a href="#" data-page="3">关注泠鸢</a></li>
+        </ul>
+    </div>
+    
+    <div class="horizontal-container">
+        <!-- 泠鸢介绍页面 -->
+        <div class="page">
+            <div class="img_box">
+                <img src="./image/泠鸢公式服.webp" alt="">
+                <p><span>泠鸢yousa</span><br>&nbsp;&nbsp;脱胎于三次元真人的虚拟艺人，中国本土原创最具人气的虚拟偶像之一。品种不详的一只鸟，人类语言的发音掌握得不太好，但非常喜欢与人说话，也经常怀疑自己就是人。直播时说话经常口胡。左耳处有一缕长发（逗猫辫），为了逗猫而留的，声音软萌多才多艺，擅长词创作及演唱填词，作曲、演唱、配音、绘画、后期全能。</p>
+            </div>
+        </div>
+        
+        <!-- 经典专辑页面 -->
+        <div class="page">
+            <div class="container">
+                <div class="box_">
+                    <div class="img-box">
+                        <img src="./image/茜色诗集.jpg" alt="">
+                    </div>
+                    <div class="text-box">
+                            <p><span>茜色诗集</span><br>专辑涵盖了多种风格，如《小丑的品格》是爵士乐风格，曲风独特，令人耳目一新；《超远距连接》则是科幻风，讲述了跨越星际旅程的故事，充满想象力；还有《泼墨漓江》带有国风韵味，展现了不同的音乐魅力。</p>
+                    </div>
+                </div>
+                <div class="box_">
+                    <div class="img-box">
+                        <img src="./image/折纸信笺.jpg" alt="">
+                    </div>
+                    <div class="text-box">
+                            <p><span>折纸信笺</span><br>专辑以折纸与信笺为核心意象，通过《爷爷的故乡》中的家族回忆、《天文馆的猫》的星空幻想、《一片柳叶响山坳》的童话叙事等场景，描绘旅途见闻、海岛冒险及生活记忆。作品融合流行音乐风格与多元主题，包含恋爱题材《恋爱语音导航》和隐喻生死的《你是星辰》等</p>
+                    </div>
+                </div>
+                <div class="box_">
+                    <div class="img-box">
+                        <img src="./image/yousaling03.jpg" alt="">
+                    </div>
+                    <div class="text-box">
+                            <p><span>自下而上生</span><br>专辑曲风多样，涵盖了流行、国风等元素，泠鸢yousa参与了多首歌曲的词曲创作，展现了她在音乐创作上的才华。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 心动时刻页面 -->
+        <div class="page">
+            <div class="shell">
+                <div class="box">
+                    <a href="https://www.bilibili.com/video/BV1mb421t76E/?spm_id_from=333.337.search-card.all.click" class="jump" target="_blank"><img src="./image/芒种.jpg" alt=""></a>
+                    <span>芒种</span>
+                </div>
+                <div class="box">
+                    <a href="https://www.bilibili.com/video/BV1T84y1f7DQ/?spm_id_from=333.337.search-card.all.click" class="jump" target="_blank"><img src="./image/惬意的事.jpg" alt=""></a>
+                    <span>惬意的事</span>
+                </div>
+                <div class="box">
+                    <a href="https://www.bilibili.com/video/BV18p4y1M7RH/?spm_id_from=333.337.search-card.all.click" class="jump" target="_blank"><img src="./image/我的故事未写完.jpg" alt=""></a>
+                    <span>我的故事未写完</span>
+                </div>
+                <div class="box">
+                    <a href="https://www.bilibili.com/video/BV1Ri4y1T7md/?spm_id_from=333.337.search-card.all.click" class="jump" target="_blank"><img src="./image/大喜.jpg" alt=""></a>
+                    <span>大喜</span>
+                </div>
+                <div class="box">
+                    <a href="https://www.bilibili.com/video/BV1Xa4y1J75R/?spm_id_from=333.337.search-card.all.click" class="jump" target="_blank"><img src="./image/三月雨.jpg" alt=""></a>
+                    <span>三月雨</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 关注泠鸢页面 -->
+        <div class="page">
+            <div class="page-content">
+                <img src="./image/yousa001.jpg" alt="">
+                <div id="up">B站UP主</div>
+                <div class="share_">
+                    <a href="https://search.bilibili.com/all?keyword=%E6%B3%A0%E9%B8%A2yousa&from_source=webtop_search&spm_id_from=333.1007&search_source=5" class="share" target="_blank">
+                        关注泠鸢yousa
+                    </a>
+                </div>
+                <div id="text_">
+                    <p><span id="big">关注泠鸢yousa的B站页面</span></p><br>
+                    <p>泠鸢是一位来自二次元的“虚拟歌姬”，以极具辨识度的特殊声线，灵活游走于多种曲风。填词风格充满故事性，具有很高的艺术价值。作曲同样颇具特色。</p><br>
+                    <p>她是音乐区的全能歌姬，唱功优秀，作词细腻，曲风宽广，数年如一日地，用音乐为粉丝带来温柔的宽慰。</p>
+                </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- <embed src="./image/与你有关.mp3" outoplay loop hidden> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // 初始化滑块位置
+            var firstItem = $("#map li:nth-child(2)");
+            var position = firstItem.position();
+            var width = firstItem.width();
+            $("#map .slide1").css({
+                left: position.left,
+                width: width
+            });
+            
+            // 导航点击事件
+            $("#map a").on("click", function(e) {
+                e.preventDefault();
+                
+                var index = $(this).data("page");
+                var position = $(this).parent().position();
+                var width = $(this).parent().width();
+                
+                // 移动滑块
+                $("#map .slide1").css({
+                    opacity: 1,
+                    left: position.left,
+                    width: width
+                });
+                
+                // 水平滑动页面
+                $(".horizontal-container").css({
+                    transform: "translateX(-" + (index * 100) + "vw)"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
